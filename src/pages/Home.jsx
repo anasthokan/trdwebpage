@@ -12,6 +12,13 @@ const Home = () => {
     alert("Invitation link copied!");
   };
 
+
+  const handleLogout = () => {
+  localStorage.removeItem("authToken");
+  localStorage.removeItem("phone");
+  window.location.href = "/login";
+};
+
   return (
     <div className="home-page">
       {/* Hero Section */}

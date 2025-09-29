@@ -1,15 +1,36 @@
-
-
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Register.css";
 
 const Register = () => {
   const navigate = useNavigate();
+  const [form, setForm] = useState({
+    phone: "",
+    password: "",
+    inviteCode: "",
+    verification: "",
+  });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleRegister = (e) => {
+    e.preventDefault();
+
+    // ✅ Call backend API here (mock example)
+    const fakeAuthToken = "sample_token_" + Date.now();
+
+    // Save to localStorage
+    localStorage.setItem("authToken", fakeAuthToken);
+    localStorage.setItem("phone", form.phone);
+
+    // ✅ Redirect to Home
+    navigate("/home");
+  };
 
   return (
     <div className="register-container">
-      
       <div className="top-bar">
         <img
           src="https://latestlogo.com/wp-content/uploads/2024/02/vivo.png"
@@ -18,34 +39,58 @@ const Register = () => {
         />
       </div>
 
-      {/* Main Card */}
       <div className="card">
         <h2 className="register-title">Register</h2>
 
-        <div className="input-group">
-          <input type="text" placeholder="Please enter your number" />
-        </div>
+        <form onSubmit={handleRegister}>
+          <div className="input-group">
+            <input
+              type="text"
+              name="phone"
+              placeholder="Please enter your number"
+              value={form.phone}
+              onChange={handleChange}
+            />
+          </div>
 
-        <div className="input-group">
-          <input type="password" placeholder="Please enter your password" />
-        </div>
+          <div className="input-group">
+            <input
+              type="password"
+              name="password"
+              placeholder="Please enter your password"
+              value={form.password}
+              onChange={handleChange}
+            />
+          </div>
 
-        <div className="input-group">
-          <input type="text" placeholder="Enter Invitation code" />
-        </div>
+          <div className="input-group">
+            <input
+              type="text"
+              name="inviteCode"
+              placeholder="Enter Invitation code"
+              value={form.inviteCode}
+              onChange={handleChange}
+            />
+          </div>
 
-        {/* Verification Code + Send Button in One Row */}
-        <div className="verification-row">
-          <input type="text" placeholder="Enter verification code" />
-          <button className="send-btn">Send</button>
-        </div>
+          <div className="verification-row">
+            <input
+              type="text"
+              name="verification"
+              placeholder="Enter verification code"
+              value={form.verification}
+              onChange={handleChange}
+            />
+            <button type="button" className="send-btn">
+              Send
+            </button>
+          </div>
 
-        {/* Register Button */}
-        <button className="register-btn" onClick={() => navigate("/login")}>
-          Register
-        </button>
+          <button type="submit" className="register-btn">
+            Register
+          </button>
+        </form>
 
-        {/* Login Redirect */}
         <p className="login-text">
           Already have an account?{" "}
           <span className="login-link" onClick={() => navigate("/login")}>

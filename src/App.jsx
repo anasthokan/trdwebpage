@@ -31,6 +31,7 @@ import BuyUpgradeVIP1 from "./pages/BuyUpgradeVIP1";
 import BankCard from "./pages/BankCard";
 import Invest from "./pages/Invest";
 import LuckyDraw from "./pages/LuckyDraw";
+import ForgotPassword from "./pages/ForgotPassword"; // adjust path
 
 function App() {
   return (
@@ -64,6 +65,8 @@ function App() {
         <Route path="/invest" element={<Invest />} />
         <Route path="/luckydraw" element={<LuckyDraw />} />
 
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        
         {/* Detail Pages */}
         <Route path="/vip1vivoy100" element={<VIP1VivoY100 />} />
         <Route path="/vip1vivoy02t" element={<VIP1VivoY02t />} />
